@@ -1,0 +1,39 @@
+#include <stdio.h>
+struct avaliacao
+{ char nome[30];
+ char protocolo[20];
+ int nota1;
+ int nota2;
+ int nota3;
+};
+int main() {
+FILE* arquivo= fopen("avaliacao.txt","a");
+if (arquivo==NULL)
+{ printf("Erro ao carregar arquivo");
+return 1;}
+else {printf("Arquivo carregado com sucesso!");}
+
+struct avaliacao atendimento;
+printf("Digite seu primeiro nome\n");
+scanf("%s",atendimento.nome);
+printf("Digite o Protocolo do atendimento\n");
+scanf("%s",atendimento.protocolo);
+printf("Em uma escala de 0 a 10\n");
+printf("Onde 0 significa Ruim e 10 Excelente:\n");
+printf("Que nota você da no quesito simpatia e cordialidade do atendente?\n");
+scanf("%d",&atendimento.nota1);
+printf(" Que nota você da ao tempo de espera para o atendimento?\n");
+scanf("%d",&atendimento.nota2);
+printf("Que nota você da ao tempo de espera para resolução do problema ou dúvida?\n");
+scanf("%d",&atendimento.nota3);
+fprintf( arquivo,"%s %s %d %d %d\n",atendimento.nome,atendimento.protocolo,atendimento.nota1,atendimento.nota2,atendimento.nota3);
+fclose(arquivo);
+arquivo=fopen("avaliacao.txt","r");
+while(fscanf(arquivo,"%s %s %d %d %d",atendimento.nome,atendimento.protocolo,&atendimento.nota1,&atendimento.nota2,&atendimento.nota3)!=EOF)
+{ printf("Nome: %s\n",atendimento.nome);
+printf("Protocolo: %s\n",atendimento.protocolo);
+printf("Nota1: %d\n",atendimento.nota1);
+printf("Nota2: %d\n",atendimento.nota2);
+printf("Nota3: %d\n",atendimento.nota3); };
+fclose(arquivo);
+return 0; }
